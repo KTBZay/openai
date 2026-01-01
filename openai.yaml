@@ -1,0 +1,95 @@
+openapi: 3.0.0
+info:
+  title: WRLD Creator
+  version: 1.0.0
+paths:
+  /api/commands:
+    get:
+      summary: Get all bot commands
+      responses:
+        '200':
+          description: A list of commands
+    post:
+      summary: Add a new command
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                response:
+                  type: string
+      responses:
+        '201':
+          description: Command created
+
+  /api/commands/{id}:
+    put:
+      summary: Update a command
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                response:
+                  type: string
+                enabled:
+                  type: boolean
+      responses:
+        '200':
+          description: Command updated
+
+    delete:
+      summary: Delete a command
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Command deleted
+
+  /api/tickets:
+    get:
+      summary: Get all tickets
+      responses:
+        '200':
+          description: A list of tickets
+
+  /api/tickets/{id}:
+    put:
+      summary: Update ticket status
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [open, closed, pending]
+      responses:
+        '200':
+          description: Ticket status updated
